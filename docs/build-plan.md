@@ -1,0 +1,121 @@
+# Freeport by Omnius — Build Plan v1
+
+*Created 2026-12-19, following platform-design-v1.md. Principle: design whole, build in slices; every phase useful on its own; nothing depends on a later phase existing.*
+
+## Phase 0 — Foundations (design + proof of concept)
+
+**Goal:** prove the two riskiest loops on a bench before building a store around them.
+
+- Finalize design decisions (done 2026-12-19: name, credits, DRM, cuts, age gating, catalog, cross-project accounts).
+- **Spike A — peer distribution:** two machines exchange a game build as hashed encrypted chunks (libtorrent candidate); measure speed, resume, corruption handling, delta update.
+- **Spike B — credit receipts:** seeding event produces a signed, source-tagged ledger entry; ledger is append-only and auditable from day one.
+- Open-source stack evaluation with license check (permissive preferred for client): client shell (Tauri candidate), backend, database, object storage, identity.
+- Repo, license (MIT, consistent with Omnius Studio), public design doc.
+
+**Exit criteria:** a game build moves peer-to-peer between two real machines, and the seeder's ledger shows credits minted against verified bytes served.
+
+## Phase 1 — Client + library + peer distribution (free catalog)
+
+**Goal:** a working launcher people can actually use, with zero payments complexity.
+
+- Desktop client (Windows first, Linux close behind — open-source audience), account system designed as the cross-project Omnius account from the start.
+- Catalog of open-source games + friendly indie titles given away or pay-what-you-want; no checkout yet.
+- Library, installs, updates (delta patches via peer distribution), offline play guaranteed, DRM labels shown even when everything is DRM-free (habit-forming transparency).
+- Seeding opt-in with caps (upload Mbps, GB/month, schedule, pause-while-gaming); credit earning live; rate board showing current earn rates (transparency dashboard v1).
+- SFW-only accounts; age-proof methods stubbed/designed, not yet needed with an all-SFW catalog.
+
+**Exit criteria:** a stranger can install Freeport, download a real game from peers, play it offline, seed it, and watch credits accrue at published rates.
+
+## Phase 2 — Store
+
+**Goal:** real money, real developers, the founding catalog strategy.
+
+- Payments (card rails via established processor; credits spendable, partial credit + cash), refunds, receipts, tax handling for developer payouts.
+- Developer portal: publishing, pricing, DRM choice with sunset terms, content labeling, sales analytics, payout at the decided cut schedule (10% small indie/open-source DRM-free → 40% max).
+- Watermarking of purchased builds; license records irrevocable by design.
+- Reviews, discovery tuned to surface indies, DRM-free filter.
+- Indie recruitment begins in earnest; open-source catalog keeps growing in parallel.
+- Age assurance goes live before any NSFW listing: digital ID wallet, facial estimation, vendor ID+liveness; SFW default + opt-in toggle, server-side enforcement.
+
+**Exit criteria:** a third-party indie developer publishes, sells, and gets paid; a buyer pays part cash/part credits and owns an offline installer.
+
+## Phase 3 — Idle-resource pool
+
+**Goal:** the network starts computing, with Omnius Studio as anchor customer.
+
+- Opt-in GPU/CPU contribution with sandboxing, job-type and content-category controls, utilization/temperature caps, schedules, instant pause on game launch, electricity-cost estimator.
+- Async jobs first: image generation queues, upscaling, training shards — delay-tolerant work that fits idle hardware.
+- Verified-completion minting: credits only against checked results (redundant execution / spot checks / result validation).
+- 21+ double-verified requirement for adult-content compute jobs; category routing enforced server-side.
+- Omnius Studio jobs run on the pool — the cross-project loop closes.
+
+**Exit criteria:** an Omnius Studio generation completes on a volunteer's GPU, the volunteer earns credits at the published rate, and the electricity estimator's prediction matches reality closely enough to trust.
+
+## Phase 4 — AI services + credit maturity
+
+**Goal:** open the compute market and complete the credit economy.
+
+- Public job market: image/video/voice/chat inference for third parties; trust tiers for nodes and submitters.
+- Credit auction goes live with full safeguards: earned credits only, escrow both sides, 72h+ holding, market-set 75–90% price band, verified/triple-verified cash-out, auction fee to preservation fund.
+- Preservation fund public accounting; first sunsetted-server rescues using pool capacity; developer end-of-life escrow terms standard in publishing agreements.
+- Cross-platform rewards: buy-in across Freeport / Omnius / social project visibly rewarded.
+
+**Exit criteria:** a contributor sells earned credits through the auction, a developer is paid in full, the preservation fund shows the fee — all publicly accounted.
+
+## Phase 5 — Scale, federation, preservation at scale
+
+**Goal:** Freeport as infrastructure, not just a store.
+
+- Community-run seed fleets and regional relays; possibly federated stores/catalogs.
+- Bigger-title recruitment (Hello Games tier and beyond) on the strength of the audience and the terms.
+- Preservation program formalized: sunsetted/closed game servers hosted on the pool as standard practice.
+- Revisit remaining legal surface with counsel as scale demands (regional age law, tax, money transmission boundaries).
+
+**Exit criteria:** the platform survives any single party — including us — stepping back: open-source client, exportable libraries, community seed fleets, preserved games still playable.
+
+## Standing rules across all phases
+
+- Open-source solutions wherever possible; permissive licenses for embedded client components.
+- Credits minted only against verified value; ledger source-tagged and auditable.
+- Transparency as a feature: rates, cuts, fund accounting, and labels are public.
+- SFW by default; NSFW only behind strong age proof + explicit opt-in.
+- No kernel-level DRM, ever; offline single-player always.
+- Each phase ships something real; no phase is a hostage to the next.
+
+## Implementation outline (added 2026-12-19)
+
+Naming note (Chris, 2026-12-19): **"Freeport by Omnius"** and **"Omnius Freeport"** are interchangeable — the latter adopts the Omnius Studio naming convention (Omnius Studio / Omnius Freeport / future Omnius social project).
+
+### Phase 0 — Foundations
+- **Implement:** chunking + hashing + encryption of a game build; peer transfer between two machines (libtorrent candidate); delta update (only changed chunks move); signed seeding receipts; append-only credit ledger prototype; stack/license evaluation; repo + MIT license + public design doc.
+- **Requires:** two test machines, one real game build to move, decisions on chunk size/encryption, ledger schema (source-tagged from day one).
+- **Gate to Phase 1:** build transfers peer-to-peer reliably (resume, corruption detected and re-fetched), delta update works, seeder ledger credits match verified bytes. If peer transfer is flaky here, nothing above it matters — fix before building UI.
+
+### Phase 1 — Client + library + peer distribution
+- **Implement:** desktop client (Windows first, Linux close behind); cross-project Omnius account (designed once, used by all three platforms); catalog service with DRM/content labels; library/install/update/offline launch; seeding opt-in with caps, schedules, pause-while-gaming; credit earning + public rate board; platform seed fleet so unpopular titles still download.
+- **Requires:** open-source/free catalog secured (licenses verified per title); hosting for catalog/tracker/seed fleet; client auto-update with checksum verification (reuse Omnius Studio updater pattern); support/feedback channel.
+- **Gate to Phase 2:** strangers install, download from peers, play offline, seed, and accrue credits without hand-holding; download success rate and seed availability healthy; no trust incidents (client does exactly what it says).
+
+### Phase 2 — Store
+- **Implement:** checkout (cash, credits, mixed), refunds, receipts; developer portal (publishing, pricing, DRM choice + sunset terms, content labels, analytics, payouts at decided cut schedule); watermarking; reviews + indie-surfacing discovery + DRM-free filter; age assurance (digital ID wallet, facial estimation, vendor ID+liveness) with SFW default and opt-in toggle, server-side enforcement.
+- **Requires:** payment processor + payout rails; tax handling for developer payouts; publishing agreement (cuts, sunset, escrow, labeling penalties); moderation/reporting process; legal review of age-assurance and consumer terms before first NSFW listing.
+- **Gate to Phase 3:** third-party indies publish, sell, and get paid correctly; buyers own offline installers; credit spend reconciles against reserve; chargeback/fraud rates manageable.
+
+### Phase 3 — Idle-resource pool
+- **Implement:** opt-in GPU/CPU contribution; sandboxing so jobs cannot touch the host; job scheduler with category routing; utilization/temperature caps, schedules, instant pause; electricity estimator; verified-completion minting (redundant execution/spot checks); 21+ double-verified gate for adult-content jobs; Omnius Studio as first compute customer.
+- **Requires:** job format + runtime (ComfyUI-style workflows first); result-validation method per job type; abuse model (fake nodes, stolen results, hostile jobs); enough volunteer nodes for queue times to be sane.
+- **Gate to Phase 4:** Omnius generations complete on volunteer GPUs at published rates; estimator predictions match measured power draw; no sandbox escapes or category-routing failures.
+
+### Phase 4 — AI services + credit maturity
+- **Implement:** public compute job market (image/video/voice/chat); trust tiers for nodes/submitters; credit auction with full safeguards (earned-only, escrow, 72h+ holding, 75–90% market band, triple verification, fee to preservation); preservation fund public accounting; first sunsetted-server rescues on pool capacity; cross-platform buy-in rewards.
+- **Requires:** legal review (money transmission boundaries, tax reporting for auction sellers); identity verification vendor(s); reserve policy for outstanding credits; preservation escrow terms in publishing agreements.
+- **Gate to Phase 5:** auction settles cleanly end to end; developers paid in full on credit spends; fund accounting public and reconciled; at least one preserved game running on the pool.
+
+### Phase 5 — Scale, federation, preservation at scale
+- **Implement:** community seed fleets/regional relays; possible federated catalogs; bigger-title recruitment; formal preservation program; regional legal compliance as scale demands.
+- **Requires:** governance model for community operators; funding that does not depend on any single title/publisher; succession plan so libraries survive the operator.
+- **Gate (steady state):** platform survives any single party stepping back — open-source client, exportable libraries, community fleets, preserved games playable.
+
+**Founding developer (Chris, 2026-12-19):** Chris has a friend developing a game solo/with a few friends; he intends to approach him as Freeport's first/founding developer at **0% fees permanently**, with Freeport eating processing costs unless the game becomes a runaway hit ("goes mushroom clouds"), at which point terms get revisited by handshake/agreement. Primary value: a real game to test Phase 0/1 distribution against, plus friendship. Non-exclusive; formal terms when the time is right.
+
+**Phase 0 spike built 2026-12-19** at `~/workspace/steam-replacement/freeport-spike/` (freeport.py + demo.sh + README): chunk/hash/encrypt pack, TCP peer fetch with verification, resume/repair, delta updates, hash-chained source-tagged credit ledger. Demo verified: 5.2 MB fake game, cold fetch 22 chunks, corrupted chunk repaired with 1 refetch, v1.1 delta moved only 3 chunks, installs byte-identical, ledger reconciles. Limitations documented in spike README (spike-grade encryption, attested receipts, single localhost peer).

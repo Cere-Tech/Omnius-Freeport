@@ -1,0 +1,14 @@
+# local test/demo data
+demo/
+*.jsonl
+ledger*.json
+# secrets / config
+.env
+config.json
+*.key
+# build artifacts
+__pycache__/
+dist/
+build/
+target/
+node_modules/
