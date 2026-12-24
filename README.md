@@ -14,7 +14,10 @@ platform.
   players; owners seed and earn credits; delta updates make patch day cheap.
 - **Idle-resource pool** — opt in your spare CPU/GPU/bandwidth/disk, earn
   internal credits at transparent, floating rates (100 credits = $1 of
-  store value, forever; credits never expire).
+  store value, forever; credits never expire). Credits are internal
+  only — no cash-out and no credit auction or trading between users;
+  cash-out feasibility may be re-explored later, but it is shelved,
+  not promised (Chris, 2026-12-23).
 - **AI compute** — the pool eventually runs the models of
   [Omnius Persona](https://github.com/Cere-Tech/Omnius-Persona) and beyond.
 - **Preservation** — DRM sunsets are mandatory and priced; the surcharge
@@ -22,8 +25,11 @@ platform.
 - **Developer terms that favor the small** — 10% for small indie and
   open-source DRM-free titles, scaling up only for long DRM and blockbuster
   revenue. Big titles subsidize small-title discovery.
-- **SFW by default** — NSFW only behind strong age proof and an explicit
-  opt-in toggle, off by default even for verified adults.
+- **SFW by default, tiered by age** — the general store is for any
+  age (accounts have a 13+ floor); non-generated adult material is
+  18+ only, behind strong age proof and an explicit opt-in toggle,
+  off by default even for verified adults; generation/compute is
+  21+ (Chris, 2026-12-23).
 - **Open source wherever possible** — see `docs/stack-evaluation.md`.
 
 ## Part of Omnius
@@ -48,7 +54,9 @@ planned home of the cross-project account and credit ledger),
 **Collab** (secure backend-frontend go-between, operable by AIs
 through capability-scoped, audited grants), **Vessara**
 (character-body packet layer, plus Vessara Watch video perception),
-and **Legal** (unified plain-English Terms/Privacy). Several are
+and **Legal** (unified plain-English Terms/Privacy, which must state
+the same age tiers and internal-credits-only / no-cash-out rules).
+Several are
 design-stage; each module must also work standalone and degrade
 gracefully without the others. A shared **Omnius Packet Protocol**
 (common envelope, capability negotiation — "announce capabilities,

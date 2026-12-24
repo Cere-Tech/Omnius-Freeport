@@ -1,8 +1,11 @@
 # Omnius Freeport — Design v1
 
 **Status:** First full design draft, 2026-12-19; documentation audit
-2026-12-23 (names, decisions, and family context brought current;
-design substance unchanged). Phase 0 spike verified 2026-12-19 on
+2026-12-23 (names, decisions, and family context brought current),
+plus Chris's 2026-12-23 rulings: credits internal only with no
+cash-out (shelved, not promised), and age tiers of general store
+any age / 13+ account floor, non-generated adult material 18+,
+generation/compute 21+. Phase 0 spike verified 2026-12-19 on
 localhost; everything beyond the spike is design-stage. Written at
 Chris's direction to design the whole platform before prototyping
 any single piece.
@@ -58,15 +61,15 @@ This platform attacks from a different direction:
 
 ## 4. Decisions already made
 
-- **Cash-out is shelved.** Credits are internal-only for now. Cashing out for money is a possible future goal, kept in mind during design, but not promised and not built. (Chris, 2026-12-19)
+- **Credits are internal only; no cash-out.** 100 credits = $1 of store value and credits never expire. There is no cash-out and no credit auction or trading between users: credits are earned and spent inside Omnius. Cash-out feasibility may be re-explored later, but it is shelved, not promised, and not built. (Chris, 2026-12-19; confirmed 2026-12-23)
 - **Illustrative numbers are not targets.** The "$5–$10 for 20 GB uploaded" figure was an example to explain the concept, not a rate goal. Real rates come from real costs (Section 9). (Chris, 2026-12-19)
 - **Design the whole platform first**, then prototype in phases. (Chris, 2026-12-19)
-- **SFW by default, NSFW by verified opt-in.** Accounts are restricted to SFW material unless/until the member proves they are 18+; even then, NSFW material is displayed only if the member flips a toggle in account settings — never by default. Tiered thresholds (Chris, 2026-12-19): 18+ unlocks NSFW games/content, while running adult-content compute jobs on the pool requires proven 21+ plus explicit category opt-in. Multiple age-proof methods will be offered so members can choose their privacy tradeoff. (Chris, 2026-12-19; see Appendix A)
+- **SFW by default, tiered by age.** The general store is SFW and for any age, with a 13+ account floor. Non-generated adult material (NSFW games/content that is not AI-generated) is 18+ only: the member must prove 18+ and flip an opt-in toggle in account settings — never displayed by default. Generation/compute is 21+: requesting or running generation/compute jobs requires proven 21+, and compute operators also give explicit category opt-in. Multiple age-proof methods will be offered so members can choose their privacy tradeoff. (Chris, 2026-12-19; tiers aligned 2026-12-23; see Appendix A)
 
 ## 5. Proposed decisions (awaiting Chris's call)
 
 - **Fixed redemption, floating earn rates.** 100 credits always equals $1 of store value; what floats is how many credits a contribution earns. This keeps saved credits trustworthy while letting supply/demand price each resource. (Chosen by Chris, 2026-12-19 — Model A, Appendix C; credits never expire.)
-- **Credits are not a cryptocurrency.** A plain internal ledger, source-tagged and auditable. No token, no speculation, no blockchain overhead. If cash-out ever happens, the audit trail already exists.
+- **Credits are not a cryptocurrency.** A plain internal ledger, source-tagged and auditable. No token, no speculation, no blockchain overhead, and no cash-out (shelved, not promised — see Section 4).
 - **Encrypted chunks for seeding.** Seeders host encrypted pieces they cannot play; the buyer's license unlocks them. A DRM-free tier remains available for developers who choose it.
 - **Async AI jobs first.** Image queues, upscaling, training shards, and other delay-tolerant work fit idle hardware. Real-time chat inference is a later, harder phase.
 
@@ -96,7 +99,7 @@ Members opt in per resource, with individual limits:
 - Earn: seeding bandwidth, storing chunks, GPU/CPU job completion, possibly relaying for NAT-blocked peers.
 - Spend: games, DLC, in-platform services (e.g. Omnius Persona compute time).
 - Earn rates float per resource and per demand: seeding a launch-week blockbuster pays more than seeding an obscure back-catalog title; GPU time pays more when job queues are long.
-- Every credit is source-tagged in the ledger (how earned, verified by what receipt) from day one — this is what keeps future cash-out possible without promising it.
+- Every credit is source-tagged in the ledger (how earned, verified by what receipt) from day one, for audit, anti-farming, and accounting. Credits stay internal only: no cash-out and no auction/trading between users (cash-out shelved, not promised).
 - Anti-inflation rule: credits are only minted against verified value delivered (a real download served, a real job completed), never for mere availability alone beyond a small storage stipend.
 
 ### Layer 5: AI compute
@@ -167,7 +170,7 @@ License hygiene: prefer permissive licenses (MIT/Apache/BSD) for anything embedd
 
 - **Credit farming:** two accounts seeding each other, fake job completion, Sybil accounts. Defenses: pay only for delivery to genuine buyers / verified jobs, signed receipts, hash verification, random re-run audits of AI jobs, per-hardware and per-network caps, reputation that builds over time, and earn-rate curves that make farming worth less than honest participation.
 - **Malware:** chunks are hash-verified against the developer-signed manifest, so a seeder cannot alter game files. AI job payloads run sandboxed (containers/VM isolation) so a malicious job cannot touch the operator's machine, and a malicious operator cannot silently alter results without audit risk.
-- **Content consent:** node operators choose categories (SFW-only by default). Adult-content jobs, if ever routed, go only to explicitly opted-in, age-verified operators in suitable jurisdictions. Illegal content is never routed, stored, or seeded; known-hash blocklists and reporting/quarantine follow the same pattern designed for Omnius character bundles.
+- **Content consent:** node operators choose categories (SFW-only by default). Generation/compute is 21+: jobs go only to proven-21+, explicitly opted-in operators in suitable jurisdictions, and requesting generation/compute likewise requires proven 21+. Illegal content is never routed, stored, or seeded; known-hash blocklists and reporting/quarantine follow the same pattern designed for Omnius character bundles.
 - **Privacy:** seeders see encrypted chunks and peer IP addresses (inherent to peer-to-peer; disclosed plainly, with a platform-relay option for users who want to hide their IP at reduced earn rate). AI operators may be able to inspect jobs on their own hardware; sensitive jobs are tiered accordingly and users are told.
 - **ISP and hardware respect:** hard caps on bandwidth, disk, temperature, and schedule; instant pause; the client must never make a member's own gaming or work worse. One bad experience kills opt-in forever.
 
@@ -175,7 +178,7 @@ License hygiene: prefer permissive licenses (MIT/Apache/BSD) for anything embedd
 
 - **Developer cut:** materially below Steam's 30% (exact number is an open decision; peer distribution and credit-economy margins are what fund the difference).
 - **Compute margin:** a transparent percentage on AI/compute jobs routed through the pool.
-- **Credit sales:** users may buy credits with money as well as earn them; earned and bought credits are tagged separately in the ledger (important if cash-out ever arrives — only earned credits would ever be eligible).
+- **Credit sales:** users may buy credits with money as well as earn them; earned and bought credits are tagged separately in the ledger for audit and accounting. Neither kind has a cash-out: credits are internal only (cash-out shelved, not promised).
 - **No ads, no data sale.** Consistent with the anti-predatory stance across Chris's projects. The platform earns from transactions and compute, not from surveilling members.
 
 ## 13. Build phases (design whole, build in slices)
@@ -184,8 +187,8 @@ License hygiene: prefer permissive licenses (MIT/Apache/BSD) for anything embedd
 - **Phase 1 — Client + library + peer distribution:** desktop client, account, catalog of a few friendly indie titles (or open-source games), torrent-style downloads with seeding and credit receipts. Proves the distribution + credit loop end to end.
 - **Phase 2 — Store:** payments, developer portal, payouts, refunds, reviews, discovery. First real third-party developers.
 - **Phase 3 — Idle-resource pool:** opt-in GPU/CPU jobs with sandboxing, scheduling, electricity estimator; Omnius Persona as first compute customer.
-- **Phase 4 — AI services:** public job market for image/video/voice/chat; trust tiers; content-category routing.
-- **Phase 5 — Scale and federation:** community-run seed fleets, regional relays, possibly federated stores; revisit cash-out with legal counsel if the economy is healthy.
+- **Phase 4 — AI services:** public job market for image/video/voice/chat (generation/compute 21+); trust tiers; content-category routing; internal credit earning/spending matures across the family.
+- **Phase 5 — Scale and federation:** community-run seed fleets, regional relays, possibly federated stores. Cash-out feasibility may be re-explored later with legal counsel, but it is shelved, not promised, and no phase depends on it.
 
 Each phase must be useful on its own. Phase 1 alone is already a working game launcher that pays seeders; nothing depends on Phase 5 existing.
 
@@ -195,7 +198,7 @@ Each phase must be useful on its own. Phase 1 alone is already a working game la
 2. **Publisher refusal:** AAA publishers may never come. The platform must be viable as the best home for indies and mid-size studios, with AAA as upside, not requirement.
 3. **Credit economy abuse:** if farming pays better than honesty, the economy collapses. The verified-value minting rule and audits are existential, not optional.
 4. **Trust incident:** one story of the client misusing someone's GPU or bandwidth ends opt-in. Open-source client, granular controls, and plain-English transparency are the mitigation.
-5. **Legal surface:** payments, taxes on developer payouts, age ratings, regional law, and (only if revisited) money transmission for cash-out. Phased approach keeps early scope small.
+5. **Legal surface:** payments, taxes on developer payouts, age ratings, regional law, and Terms/Privacy stating the age tiers and internal-credits-only / no-cash-out rules (money-transmission questions only if the shelved cash-out feasibility is ever re-explored — not promised). Phased approach keeps early scope small.
 6. **Electricity math:** if contributing costs members more in power than credits are worth, participation quietly dies. The estimator and honest rates prevent building on a fiction.
 
 ## 15. Open questions for Chris
@@ -214,7 +217,7 @@ First catalog decided (Chris, 2026-12-19): both tracks at once — recruit indie
 
 ---
 
-*Change log: v1 created 2026-12-19 from Chris's vision (marketplace/distribution core; opt-in idle CPU/GPU/bandwidth/disk network; floating-rate internal credits; peer-seeded downloads; AI models on the pool), his clarifications (illustrative numbers are not targets; cash-out shelved but kept in mind), and his directives (design the whole platform first; open-source solutions wherever possible).*
+*Change log: v1 created 2026-12-19 from Chris's vision (marketplace/distribution core; opt-in idle CPU/GPU/bandwidth/disk network; floating-rate internal credits; peer-seeded downloads; AI models on the pool), his clarifications (illustrative numbers are not targets; cash-out shelved, not promised), and his directives (design the whole platform first; open-source solutions wherever possible). Updated 2026-12-23 for Chris's rulings: no credit auction/trading or cash-out in the public design, and age tiers aligned (general store any age / 13+ account floor, non-generated adult material 18+, generation/compute 21+).*
 
 ## Appendix A: Age assurance and SFW-by-default content gating
 
@@ -222,8 +225,8 @@ Added 2026-12-19 at Chris's direction: he does not like how Steam handles mature
 
 ### The rule
 
-1. **Every account starts SFW-only.** Logged-out browsing is SFW-only too.
-2. **Proving adulthood unlocks eligibility, not display.** A member who proves 18+ gains the *ability* to enable NSFW games/content. Running adult-content compute jobs is a separate, higher tier requiring proven 21+ and explicit category opt-in (tiered thresholds chosen by Chris, 2026-12-19).
+1. **Every account starts SFW-only.** Logged-out browsing is SFW-only too. The general store is for any age, with a 13+ account floor.
+2. **Proving adulthood unlocks eligibility, not display.** A member who proves 18+ gains the *ability* to enable non-generated adult material (NSFW games/content that is not AI-generated). Generation/compute is a separate, higher tier: requesting or running generation/compute jobs requires proven 21+, and compute operators also give explicit category opt-in (tiered thresholds chosen by Chris, 2026-12-19; aligned 2026-12-23).
 3. **Display requires a separate opt-in toggle** in account settings, off by default even for verified adults. Granular categories (e.g. nudity/sexual content, gore) can be toggled independently.
 4. **Instant SFW switch.** A button/hotkey, as in Omnius Persona, immediately returns the whole interface to SFW and revokes NSFW media access server-side for that session. Re-enabling can require PIN/passkey, so a shared or family computer stays safe.
 
@@ -245,8 +248,8 @@ Transactional checks (credit card, banking, carrier) and self-declaration are **
 
 Ideally, more than one of the three methods confirms the same account (Chris, 2026-12-19). The methods are independent — a state-signed credential, a face, and a document check fail in different ways — so agreement between two of them is far stronger than either alone. Design:
 
-- **18+ NSFW toggle:** one strong method required; a second confirmation is encouraged and recorded as higher assurance on the token.
-- **21+ adult compute operator:** two independent methods required, since the operator's machine will process adult content and the exposure is higher.
+- **18+ non-generated adult toggle:** one strong method required; a second confirmation is encouraged and recorded as higher assurance on the token.
+- **21+ generation/compute:** proven 21+ required; compute operators need two independent methods, since the operator's machine will process other people's jobs and the exposure is higher.
 - **Step-up cases:** account recovery, disputed verification, or a near-threshold facial estimate triggers a second method rather than a hard rejection.
 - Confirmations must agree on the threshold; a conflict (e.g. wallet says 18+, estimation says clearly under) routes to the document check as tiebreaker, never to a weaker method.
 
@@ -256,7 +259,7 @@ Only: verified threshold met (18+/21+), method categories confirmed, and dates �
 
 ### Open choices in this appendix
 
-- ~~Threshold: 18+ vs 21+~~ — decided 2026-12-19: tiered, 18+ for NSFW games/content, 21+ for adult-content compute-node operators.
+- ~~Threshold: 18+ vs 21+~~ — decided 2026-12-19, aligned 2026-12-23: tiered — general store any age with a 13+ account floor, 18+ for non-generated adult material, 21+ for generation/compute.
 - Re-verification interval, if any (e.g. token expiry after account recovery or long inactivity).
 - Regional variation: stricter jurisdictions may require specific methods; the method menu adapts by region rather than weakening the global default.
 
@@ -342,12 +345,12 @@ Chris's numbers (2026-12-19): **10% platform cut for small indie developers and 
 The question: what is a credit worth, and what floats? Three models:
 
 - **A. Fixed redemption, floating earn (Muse's proposal).** 100 credits always = $1 of store value, forever. What floats is the earn rate: how many credits an hour of GPU time, a GB seeded, or a GB-month stored pays, set by supply/demand and anchored to real replacement cost. Saved credits never lose value; the market signal lives on the earning side.
-- **B. Fully floating credit.** The credit's redemption value itself moves with supply/demand (token-like). Earn rates can be simple, but saved balances gain/lose purchasing power, inviting speculation, hoarding, and "my credits got devalued" anger; also edges toward securities/money-transmission regulation, especially with future cash-out in mind.
+- **B. Fully floating credit.** The credit's redemption value itself moves with supply/demand (token-like). Earn rates can be simple, but saved balances gain/lose purchasing power, inviting speculation, hoarding, and "my credits got devalued" anger; also edges toward securities/money-transmission regulation.
 - **C. Dollar-denominated balance (Salad model).** No credits at all; earnings shown in USD, redeemable in a storefront. Simplest to understand, but a dollar balance reads as money owed, with tax/reporting consequences from day one, and loses the cross-platform reward-currency feel.
 
 Competitor normals (checked 2026-12-19): Steam Points are loyalty cosmetics only (100 per $1 spent, cannot buy games or convert to wallet); Epic Rewards is 5% back as store credit (20% in Epic's own games), expiring after 25 months, no cash value; Salad pays idle-GPU contributors a USD-denominated balance redeemable for gift cards/PayPal/crypto, with floating per-GPU hourly rates. Nobody combines contribution-earning with a game store — that combination is the differentiator.
 
-Design entailments whichever model: credits minted only against verified value delivered; source-tagged ledger (how each credit was earned) and verified-work receipts from day one to keep future cash-out possible; anti-farming verification; expiry policy (Epic-style expiry vs never-expire as a trust feature); transferability between users; caps; what credits can buy (games, DLC, Omnius compute, social perks — cross-project accounts decided 2026-12-19, buy-in rewarded); tax treatment once balances grow.
+Design entailments whichever model: credits minted only against verified value delivered; source-tagged ledger (how each credit was earned) and verified-work receipts from day one for audit and accounting; anti-farming verification; credits never expire; no transfer, trading, or auction between users and no cash-out (cash-out shelved, not promised — Chris, 2026-12-23); caps; what credits can buy (games, DLC, Omnius compute, social perks — cross-project accounts decided 2026-12-19, buy-in rewarded); tax treatment once balances grow.
 
 ### Model A in detail (chosen by Chris, 2026-12-19; specifics as decided below)
 
@@ -357,18 +360,19 @@ Design entailments whichever model: credits minted only against verified value d
 - **Minting rule:** credits are minted only against verified value delivered — bandwidth actually served to a real downloader, a compute job verified complete, storage proven held. No verified work, no credits. This is the anti-inflation and anti-farming backbone.
 - **Backing/liability:** every outstanding credit is a $0.01 liability. When a user buys a game with credits, the developer is paid real money by the platform at the normal revenue share — so minted credits must be funded by value received (bandwidth cost saved, compute sold to Omnius/users, preservation surcharges, store margin). A reserve ratio and public outstanding-credit accounting keep the promise honest.
 - **Spending:** games, DLC, Omnius compute, Gather perks — one balance across the family (cross-project account via Maxivisor). Partial credit + cash payment allowed.
-- **Specifics decided by Chris (2026-12-19):** credits never expire; no direct trading/gifting, but a silent auction for bulk blocks of credits between users is to be explored (buyers effectively discount games; fraud analysis in chat — auction creates a cash-out backdoor, so platform-known identity, escrow, earned-credits-only, holding periods, and price bands would be required; anonymous between users, never anonymous to the platform); buying credits with cash allowed but not pushed; earn-on-purchases only possibly as a loyalty reward for full cross-platform buy-in; caps exist normally but fall away when demand for resources is in excess. Extreme transparency: client dropdown/dashboard showing current demand, current earn prices per resource, and as-accurate-as-possible directional estimates (queue depth, utilization, rate history, forecast ranges).
+- **Specifics decided by Chris (2026-12-19; credit-transfer ruling 2026-12-23):** credits never expire; no direct trading/gifting and no credit auction between users; no cash-out — credits are internal only (100 credits = $1 of store value), earned and spent inside Omnius. Cash-out feasibility may be re-explored later, but it is shelved, not promised, and no phase or gate depends on it. Buying credits with cash allowed but not pushed; earn-on-purchases only possibly as a loyalty reward for full cross-platform buy-in; caps exist normally but fall away when demand for resources is in excess. Extreme transparency: client dropdown/dashboard showing current demand, current earn prices per resource, and as-accurate-as-possible directional estimates (queue depth, utilization, rate history, forecast ranges).
 
-### Credit auction: designed feature (Chris, 2026-12-19)
+### Credits stay internal (Chris, 2026-12-23)
 
-Silent auction of bulk earned-credit blocks between users, anonymous to each other, fully identified to the platform (which holds all data). Safeguards, all agreed by Chris:
-
-- **Escrow both sides:** funds held 24–48 hours minimum for processing, longer if required — the platform is never left holding the bag. (Note: card chargebacks can arrive months later, so a rolling reserve/holdback on seller payouts is also needed.)
-- **Earned credits only:** cash-bought credits can never be auctioned, closing the laundering loop.
-- **Holding period:** newly earned credits wait at least 72 hours, up to a week, before auctionable; questionable account activity extends it.
-- **Price band set by the market, not the user:** sellers cannot choose their price; internal demand sets it within a band — max 90% of face value for loyalty members, down to 75% where activity looks shady. Nobody gets all of it back; this is not a money-moving service.
-- **Identity:** verified accounts only; possibly triple verification for any actual cash-out. Loyalty rewarded maximally (better band, faster settlement).
-- **Auction fee** on every sale to the preservation fund.
+There is no credit auction, no trading or gifting of credits between
+users, and no cash-out. The earning/spending design above stands on
+its own: contribute verified resources, earn internal credits at
+transparent floating rates, and spend them on games, DLC, and Omnius
+services at the fixed 100 credits = $1 store value; credits never
+expire. Cash-out feasibility may be re-explored later with legal
+counsel — shelved, not promised, and not part of the public design
+or any build phase. The unified Omnius Terms/Privacy must state
+this plainly: internal credits only, no cash-out.
 
 ## Appendix D: Naming — **Freeport by Omnius** (chosen by Chris, 2026-12-19)
 

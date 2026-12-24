@@ -30,7 +30,7 @@ candidates below are possible components inside Maxivisor, not a
 separate Freeport account system. Design-stage.*
 - **Ory Kratos + Hydra** — Apache-2.0, headless/API-first, OpenID Certified; we build our own login UX (important: one account across Freeport/Persona/Gather, passkeys, pairwise identifiers for age tokens). Some enterprise features under Ory Enterprise License — avoid depending on them.
 - **Keycloak** — Apache-2.0, CNCF, most deployed; heavier (Java), workforce-SSO flavored. Fallback if Ory gaps bite.
-- Age-assurance tokens stored as minimal metadata against the identity, per Appendix A — no ID images ever.
+- Age-assurance tokens stored as minimal metadata against the identity, per Appendix A of `docs/design.md` — no ID images ever. Tiers (Chris, 2026-12-23): general store any age with a 13+ account floor, non-generated adult material 18+, generation/compute 21+.
 
 ## AI compute runtime (Phase 3+)
 - **ComfyUI** — GPL-3.0; run as a separate service on nodes (already the Persona engine), never embedded in the client. Workflow JSON is the job format.

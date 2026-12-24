@@ -7,8 +7,11 @@ things we love.
 - You put in the work, you get to keep your work.
 - Ownership is real: offline installers, irrevocable licenses, preservation
   funded by the protection that makes it necessary.
-- Contribution is rewarded honestly: credits minted only against verified
-  value, rates public, never expiring, never devaluing.
+- Contribution is rewarded honestly: internal credits only
+  (100 credits = $1 of store value), minted only against verified
+  value, rates public, never expiring, never devaluing, and with
+  no cash-out (shelved, not promised; feasibility may be
+  re-explored later — Chris, 2026-12-23).
 - Small creators first: the cut schedule makes blockbusters subsidize the
   discovery of small titles, not the other way around.
 - Open source is unbreakable. If this is broadly adopted, we invest in our
