@@ -1,13 +1,13 @@
 # Omnius Freeport — Open-Source Stack Evaluation v1
 
-*2026-12-19. Rule: mature open source wherever possible; permissive licenses preferred for anything embedded in the client (consistent with MIT); copyleft only as separate services we don't modify-and-hide. License/maintenance facts checked against web sources 2026-12-19; re-verify before committing (the TensorDock lesson).*
+*2026-12-19; documentation audit 2026-12-23 (Persona rename, Maxivisor note). Rule: mature open source wherever possible; permissive licenses preferred for anything embedded in the client (consistent with MIT); copyleft only as separate services we don't modify-and-hide. License/maintenance facts checked against web sources 2026-12-19; re-verify before committing (the TensorDock lesson).*
 
 ## Peer distribution
 - **libtorrent (Rasterbar)** — BSD-3-Clause, actively maintained (2.1.x, Dec 2026). The default choice: swarming, DHT, NAT traversal, encryption, rate limiting, bindings. Our spike's chunk/manifest/ledger layer sits on top; libtorrent moves bytes.
 - Alternative: roll our own on QUIC — rejected for Phase 1; reinventing swarming is how projects die.
 
 ## Desktop client
-- **Tauri** — MIT/Apache-2.0, Rust core + web UI, small binaries, auto-updater with signature verification. Fits the Studio updater pattern.
+- **Tauri** — MIT/Apache-2.0, Rust core + web UI, small binaries, auto-updater with signature verification. Fits the Persona updater pattern.
 - Alternative: Electron (MIT) — heavier, larger attack surface; only if Tauri webview quirks block us.
 
 ## Backend services
@@ -21,13 +21,19 @@
 - **Garage** — AGPL-3.0, geo-distributed small clusters; fine as an unmodified separate service, but AGPL obligations if modified. Phase 5 federation candidate.
 - **MinIO** — REJECTED: community edition AGPL, source-only, repository archived April 2026, vendor pushing commercial AIStor. Exactly the dead-end pattern to avoid.
 
-## Identity (cross-project Omnius account)
-- **Ory Kratos + Hydra** — Apache-2.0, headless/API-first, OpenID Certified; we build our own login UX (important: one account across Freeport/Studio/social, passkeys, pairwise identifiers for age tokens). Some enterprise features under Ory Enterprise License — avoid depending on them.
+## Identity (cross-project Omnius account — now Omnius Maxivisor)
+
+*Update 2026-12-23: identity/SSO/credits/messaging/admin are planned
+as **Maxivisor** modules around a tiny hardened identity core
+(standard protocols only: OIDC/OAuth2, WebAuthn/passkeys). The
+candidates below are possible components inside Maxivisor, not a
+separate Freeport account system. Design-stage.*
+- **Ory Kratos + Hydra** — Apache-2.0, headless/API-first, OpenID Certified; we build our own login UX (important: one account across Freeport/Persona/Gather, passkeys, pairwise identifiers for age tokens). Some enterprise features under Ory Enterprise License — avoid depending on them.
 - **Keycloak** — Apache-2.0, CNCF, most deployed; heavier (Java), workforce-SSO flavored. Fallback if Ory gaps bite.
 - Age-assurance tokens stored as minimal metadata against the identity, per Appendix A — no ID images ever.
 
 ## AI compute runtime (Phase 3+)
-- **ComfyUI** — GPL-3.0; run as a separate service on nodes (already the Studio engine), never embedded in the client. Workflow JSON is the job format.
+- **ComfyUI** — GPL-3.0; run as a separate service on nodes (already the Persona engine), never embedded in the client. Workflow JSON is the job format.
 - **llama.cpp** — MIT; chat/voice inference on pool nodes.
 - Sandboxing: containers (Podman, Apache-2.0) or microVMs (Firecracker, Apache-2.0) for hostile-job isolation.
 

@@ -1,6 +1,17 @@
 # Freeport by Omnius — Build Plan v1
 
-*Created 2026-12-19, following platform-design-v1.md. Principle: design whole, build in slices; every phase useful on its own; nothing depends on a later phase existing.*
+*Created 2026-12-19, following docs/design.md; documentation audit
+2026-12-23. Principle: design whole, build in slices; every phase
+useful on its own; nothing depends on a later phase existing.
+Omnius cornerstones (2026-12-23): modularity, interconnectivity,
+flexibility — plus ownership/portability, open source wherever
+possible, public disclosure, forks welcome, reward good-faith and
+small actors, extra fun strictly opt-in, no crypto (internal credits
+only), fair credit, provenance IDs advertised openly, measure twice
+cut once. Cross-project account/credits are planned as Maxivisor
+modules; a shared Omnius Packet Protocol (spec v0.1) is design-stage.
+Status: Phase 0 spike verified on localhost 2026-12-19; Phases 1+
+not started.*
 
 ## Phase 0 — Foundations (design + proof of concept)
 
@@ -10,7 +21,7 @@
 - **Spike A — peer distribution:** two machines exchange a game build as hashed encrypted chunks (libtorrent candidate); measure speed, resume, corruption handling, delta update.
 - **Spike B — credit receipts:** seeding event produces a signed, source-tagged ledger entry; ledger is append-only and auditable from day one.
 - Open-source stack evaluation with license check (permissive preferred for client): client shell (Tauri candidate), backend, database, object storage, identity.
-- Repo, license (MIT, consistent with Omnius Studio), public design doc.
+- Repo, license (MIT, consistent with Omnius Persona), public design doc.
 
 **Exit criteria:** a game build moves peer-to-peer between two real machines, and the seeder's ledger shows credits minted against verified bytes served.
 
@@ -18,7 +29,7 @@
 
 **Goal:** a working launcher people can actually use, with zero payments complexity.
 
-- Desktop client (Windows first, Linux close behind — open-source audience), account system designed as the cross-project Omnius account from the start.
+- Desktop client (Windows first, Linux close behind — open-source audience), account system designed as the cross-project Omnius account (Maxivisor) from the start.
 - Catalog of open-source games + friendly indie titles given away or pay-what-you-want; no checkout yet.
 - Library, installs, updates (delta patches via peer distribution), offline play guaranteed, DRM labels shown even when everything is DRM-free (habit-forming transparency).
 - Seeding opt-in with caps (upload Mbps, GB/month, schedule, pause-while-gaming); credit earning live; rate board showing current earn rates (transparency dashboard v1).
@@ -41,15 +52,15 @@
 
 ## Phase 3 — Idle-resource pool
 
-**Goal:** the network starts computing, with Omnius Studio as anchor customer.
+**Goal:** the network starts computing, with Omnius Persona as anchor customer.
 
 - Opt-in GPU/CPU contribution with sandboxing, job-type and content-category controls, utilization/temperature caps, schedules, instant pause on game launch, electricity-cost estimator.
 - Async jobs first: image generation queues, upscaling, training shards — delay-tolerant work that fits idle hardware.
 - Verified-completion minting: credits only against checked results (redundant execution / spot checks / result validation).
 - 21+ double-verified requirement for adult-content compute jobs; category routing enforced server-side.
-- Omnius Studio jobs run on the pool — the cross-project loop closes.
+- Omnius Persona jobs run on the pool — the cross-project loop closes.
 
-**Exit criteria:** an Omnius Studio generation completes on a volunteer's GPU, the volunteer earns credits at the published rate, and the electricity estimator's prediction matches reality closely enough to trust.
+**Exit criteria:** an Omnius Persona generation completes on a volunteer's GPU, the volunteer earns credits at the published rate, and the electricity estimator's prediction matches reality closely enough to trust.
 
 ## Phase 4 — AI services + credit maturity
 
@@ -58,7 +69,7 @@
 - Public job market: image/video/voice/chat inference for third parties; trust tiers for nodes and submitters.
 - Credit auction goes live with full safeguards: earned credits only, escrow both sides, 72h+ holding, market-set 75–90% price band, verified/triple-verified cash-out, auction fee to preservation fund.
 - Preservation fund public accounting; first sunsetted-server rescues using pool capacity; developer end-of-life escrow terms standard in publishing agreements.
-- Cross-platform rewards: buy-in across Freeport / Omnius / social project visibly rewarded.
+- Cross-platform rewards: buy-in across Freeport / Persona / Gather visibly rewarded.
 
 **Exit criteria:** a contributor sells earned credits through the auction, a developer is paid in full, the preservation fund shows the fee — all publicly accounted.
 
@@ -81,10 +92,15 @@
 - SFW by default; NSFW only behind strong age proof + explicit opt-in.
 - No kernel-level DRM, ever; offline single-player always.
 - Each phase ships something real; no phase is a hostage to the next.
+- Modularity/interconnectivity/flexibility: Freeport works standalone;
+  family integration (Maxivisor account/credits, Packet Protocol)
+  degrades gracefully and is never a hostage either.
+- No crypto, ever: credits are an internal ledger only. License-barred
+  tools are never bundled.
 
 ## Implementation outline (added 2026-12-19)
 
-Naming note (Chris, 2026-12-19): **"Freeport by Omnius"** and **"Omnius Freeport"** are interchangeable — the latter adopts the Omnius Studio naming convention (Omnius Studio / Omnius Freeport / future Omnius social project).
+Naming note (Chris, 2026-12-19; updated 2026-12-23): **"Freeport by Omnius"** and **"Omnius Freeport"** are interchangeable, following the family convention (Omnius Persona — renamed from Omnius Studio 2026-12-20 — Omnius Freeport, Omnius Gather).
 
 ### Phase 0 — Foundations
 - **Implement:** chunking + hashing + encryption of a game build; peer transfer between two machines (libtorrent candidate); delta update (only changed chunks move); signed seeding receipts; append-only credit ledger prototype; stack/license evaluation; repo + MIT license + public design doc.
@@ -92,8 +108,8 @@ Naming note (Chris, 2026-12-19): **"Freeport by Omnius"** and **"Omnius Freeport
 - **Gate to Phase 1:** build transfers peer-to-peer reliably (resume, corruption detected and re-fetched), delta update works, seeder ledger credits match verified bytes. If peer transfer is flaky here, nothing above it matters — fix before building UI.
 
 ### Phase 1 — Client + library + peer distribution
-- **Implement:** desktop client (Windows first, Linux close behind); cross-project Omnius account (designed once, used by all three platforms); catalog service with DRM/content labels; library/install/update/offline launch; seeding opt-in with caps, schedules, pause-while-gaming; credit earning + public rate board; platform seed fleet so unpopular titles still download.
-- **Requires:** open-source/free catalog secured (licenses verified per title); hosting for catalog/tracker/seed fleet; client auto-update with checksum verification (reuse Omnius Studio updater pattern); support/feedback channel.
+- **Implement:** desktop client (Windows first, Linux close behind); cross-project Omnius account via Maxivisor (designed once, used family-wide); catalog service with DRM/content labels; library/install/update/offline launch; seeding opt-in with caps, schedules, pause-while-gaming; credit earning + public rate board; platform seed fleet so unpopular titles still download.
+- **Requires:** open-source/free catalog secured (licenses verified per title); hosting for catalog/tracker/seed fleet; client auto-update with checksum verification (reuse Omnius Persona updater pattern); support/feedback channel.
 - **Gate to Phase 2:** strangers install, download from peers, play offline, seed, and accrue credits without hand-holding; download success rate and seed availability healthy; no trust incidents (client does exactly what it says).
 
 ### Phase 2 — Store
@@ -102,12 +118,12 @@ Naming note (Chris, 2026-12-19): **"Freeport by Omnius"** and **"Omnius Freeport
 - **Gate to Phase 3:** third-party indies publish, sell, and get paid correctly; buyers own offline installers; credit spend reconciles against reserve; chargeback/fraud rates manageable.
 
 ### Phase 3 — Idle-resource pool
-- **Implement:** opt-in GPU/CPU contribution; sandboxing so jobs cannot touch the host; job scheduler with category routing; utilization/temperature caps, schedules, instant pause; electricity estimator; verified-completion minting (redundant execution/spot checks); 21+ double-verified gate for adult-content jobs; Omnius Studio as first compute customer.
+- **Implement:** opt-in GPU/CPU contribution; sandboxing so jobs cannot touch the host; job scheduler with category routing; utilization/temperature caps, schedules, instant pause; electricity estimator; verified-completion minting (redundant execution/spot checks); 21+ double-verified gate for adult-content jobs; Omnius Persona as first compute customer.
 - **Requires:** job format + runtime (ComfyUI-style workflows first); result-validation method per job type; abuse model (fake nodes, stolen results, hostile jobs); enough volunteer nodes for queue times to be sane.
-- **Gate to Phase 4:** Omnius generations complete on volunteer GPUs at published rates; estimator predictions match measured power draw; no sandbox escapes or category-routing failures.
+- **Gate to Phase 4:** Persona generations complete on volunteer GPUs at published rates; estimator predictions match measured power draw; no sandbox escapes or category-routing failures.
 
 ### Phase 4 — AI services + credit maturity
-- **Implement:** public compute job market (image/video/voice/chat); trust tiers for nodes/submitters; credit auction with full safeguards (earned-only, escrow, 72h+ holding, 75–90% market band, triple verification, fee to preservation); preservation fund public accounting; first sunsetted-server rescues on pool capacity; cross-platform buy-in rewards.
+- **Implement:** public compute job market (image/video/voice/chat); trust tiers for nodes/submitters; credit auction with full safeguards (earned-only, escrow, 72h+ holding, 75–90% market band, triple verification, fee to preservation); preservation fund public accounting; first sunsetted-server rescues on pool capacity; cross-platform (Persona/Gather) buy-in rewards.
 - **Requires:** legal review (money transmission boundaries, tax reporting for auction sellers); identity verification vendor(s); reserve policy for outstanding credits; preservation escrow terms in publishing agreements.
 - **Gate to Phase 5:** auction settles cleanly end to end; developers paid in full on credit spends; fund accounting public and reconciled; at least one preserved game running on the pool.
 
@@ -118,4 +134,5 @@ Naming note (Chris, 2026-12-19): **"Freeport by Omnius"** and **"Omnius Freeport
 
 **Founding developer (Chris, 2026-12-19):** Chris has a friend developing a game solo/with a few friends; he intends to approach him as Freeport's first/founding developer at **0% fees permanently**, with Freeport eating processing costs unless the game becomes a runaway hit ("goes mushroom clouds"), at which point terms get revisited by handshake/agreement. Primary value: a real game to test Phase 0/1 distribution against, plus friendship. Non-exclusive; formal terms when the time is right.
 
-**Phase 0 spike built 2026-12-19** at `~/workspace/steam-replacement/freeport-spike/` (freeport.py + demo.sh + README): chunk/hash/encrypt pack, TCP peer fetch with verification, resume/repair, delta updates, hash-chained source-tagged credit ledger. Demo verified: 5.2 MB fake game, cold fetch 22 chunks, corrupted chunk repaired with 1 refetch, v1.1 delta moved only 3 chunks, installs byte-identical, ledger reconciles. Limitations documented in spike README (spike-grade encryption, attested receipts, single localhost peer).
+**Phase 0 spike built 2026-12-19** in this repo at `spike/`
+(freeport.py + demo.sh + README): chunk/hash/encrypt pack, TCP peer fetch with verification, resume/repair, delta updates, hash-chained source-tagged credit ledger. Demo verified: 5.2 MB fake game, cold fetch 22 chunks, corrupted chunk repaired with 1 refetch, v1.1 delta moved only 3 chunks, installs byte-identical, ledger reconciles. Limitations documented in spike README (spike-grade encryption, attested receipts, single localhost peer).

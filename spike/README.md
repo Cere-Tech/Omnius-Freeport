@@ -1,6 +1,9 @@
 # Omnius Freeport — Phase 0 spike
 
-First build, 2026-12-19. Proves the two riskiest loops from the build plan:
+First build, 2026-12-19; still the current state as of the
+2026-12-23 documentation audit (Phase 0, design-stage beyond this
+spike; localhost only, two-real-machine transfer still ahead).
+Proves the two riskiest loops from the build plan:
 
 - **Spike A — peer distribution.** A game build is split into 256 KiB
   content-addressed chunks (SHA-256), encrypted so seeders host pieces

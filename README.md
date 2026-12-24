@@ -16,7 +16,7 @@ platform.
   internal credits at transparent, floating rates (100 credits = $1 of
   store value, forever; credits never expire).
 - **AI compute** — the pool eventually runs the models of
-  [Omnius Studio](https://github.com/Cere-Tech/Omnius-Studio) and beyond.
+  [Omnius Persona](https://github.com/Cere-Tech/Omnius-Persona) and beyond.
 - **Preservation** — DRM sunsets are mandatory and priced; the surcharge
   funds keeping sunsetted games' servers alive.
 - **Developer terms that favor the small** — 10% for small indie and
@@ -26,10 +26,44 @@ platform.
   opt-in toggle, off by default even for verified adults.
 - **Open source wherever possible** — see `docs/stack-evaluation.md`.
 
+## Part of Omnius
+
+Freeport is the game store of **Omnius**, a family of open-source
+tools built on shared cornerstones (stated 2026-12-23): **modularity,
+interconnectivity, and flexibility**, alongside ownership and
+portability ("you put in the work, you get to keep your work"), open
+source wherever possible, public disclosure, forks welcome ("Don't
+like the rails? Get the fork out"), designing the whole platform
+first, rewarding good-faith and small actors, extra fun strictly
+opt-in, no crypto (internal credits only), fair credit, provenance
+IDs advertised openly (ownership covers bad behavior too), and
+measure twice, cut once.
+
+The family: **Persona** (characters), **Gather** (social — "Gather
+here. Keep your connections."), **Freeport** (game store),
+**Beatstorm** (music creation), **Tephra** (AI-DJ radio),
+**SongSense** (music packets for AI), **Maxivisor** (identity / SSO /
+credits / messaging / admin modules around a hardened core — the
+planned home of the cross-project account and credit ledger),
+**Collab** (secure backend-frontend go-between, operable by AIs
+through capability-scoped, audited grants), **Vessara**
+(character-body packet layer, plus Vessara Watch video perception),
+and **Legal** (unified plain-English Terms/Privacy). Several are
+design-stage; each module must also work standalone and degrade
+gracefully without the others. A shared **Omnius Packet Protocol**
+(common envelope, capability negotiation — "announce capabilities,
+not identity" — shared timeline, scoped tokens and grants, signed
+packets) is planned to interconnect them; spec v0.1 is design-stage,
+not built. The public face of Omnius is **Ember Wilde**, an AI
+character who is always clearly labeled as AI and SFW in public.
+
 ## Status
 
-Phase 0 (foundations). The design is complete v1; a working spike proves
-peer chunk distribution, repair, delta updates, and the credit ledger:
+Phase 0 (foundations), design-stage beyond the spike. The design is
+complete v1; a working spike proves peer chunk distribution, repair,
+delta updates, and the credit ledger on one machine (localhost) —
+two-real-machine transfer is still ahead. Documentation last audited
+2026-12-23:
 
     cd spike && ./demo.sh
 

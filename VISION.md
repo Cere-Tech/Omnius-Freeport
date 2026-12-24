@@ -17,3 +17,13 @@ things we love.
 - AI under good stewardship: treated responsibly, thinking machines work
   with humanity. The freeport defends everyone's assets — including, one
   day, the machines'.
+- Omnius cornerstones (2026-12-23): modularity, interconnectivity,
+  and flexibility, alongside public disclosure, forks welcome ("Don't
+  like the rails? Get the fork out"), designing the whole platform
+  first, rewarding good-faith and small actors, extra fun strictly
+  opt-in, no crypto (internal credits only), fair credit, provenance
+  IDs advertised openly, and measure twice, cut once. Freeport is one
+  module among Persona, Gather, Beatstorm, Tephra, SongSense,
+  Maxivisor, Collab, Vessara, and Legal; several are design-stage,
+  and each must work standalone. A shared Omnius Packet Protocol is
+  planned (spec v0.1, design-stage) to interconnect them.

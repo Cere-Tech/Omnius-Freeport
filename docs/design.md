@@ -1,14 +1,20 @@
-# Steam Replacement Platform — Design v1
+# Omnius Freeport — Design v1
 
-**Status:** First full design draft, 2026-12-19. Written at Chris's direction to design the whole platform before prototyping any single piece.
+**Status:** First full design draft, 2026-12-19; documentation audit
+2026-12-23 (names, decisions, and family context brought current;
+design substance unchanged). Phase 0 spike verified 2026-12-19 on
+localhost; everything beyond the spike is design-stage. Written at
+Chris's direction to design the whole platform before prototyping
+any single piece.
 **Scope of this document:** The complete platform vision — store, peer distribution, idle-resource network, credit economy, and AI compute layer — plus the order we would build it in. This is a design document, not a commitment to build every phase.
-**Working name:** None chosen yet. This document says "the platform" throughout.
+**Name:** **Freeport by Omnius** / **Omnius Freeport** (chosen
+2026-12-19; see Appendix D).
 
 ---
 
 ## 1. The idea in one paragraph
 
-A game marketplace and distribution network is only the core foundation. On top of it sits an opt-in distributed network: whenever a member's CPU/GPU aren't busy, or they have spare bandwidth or spare hard-drive space, the network may use those resources — only with their permission, under limits they set — to make the whole network run better. Contributors earn internal credits at a fluctuating rate set by supply and demand. Credits buy games. Eventually, the same contributed resources run AI models (including the ones Omnius Studio uses), so the platform's members collectively power services no single member could afford alone.
+A game marketplace and distribution network is only the core foundation. On top of it sits an opt-in distributed network: whenever a member's CPU/GPU aren't busy, or they have spare bandwidth or spare hard-drive space, the network may use those resources — only with their permission, under limits they set — to make the whole network run better. Contributors earn internal credits at a fluctuating rate set by supply and demand. Credits buy games. Eventually, the same contributed resources run AI models (including the ones Omnius Persona uses), so the platform's members collectively power services no single member could afford alone.
 
 Example: a major release (Chris's example: a hypothetical Grand Theft Auto 7) is published through the platform. Buyers download it peer-to-peer, torrent-style. Owners who keep seeding it earn bandwidth credits. The more popular the game, the faster it downloads and the cheaper distribution becomes — popularity helps instead of hurting.
 
@@ -21,16 +27,34 @@ This platform attacks from a different direction:
 - **It pays its users.** Steam extracts rent from the community (30% developer cut, license-not-ownership). This platform returns value: your idle hardware earns you games.
 - **Gamers are the perfect compute pool.** The exact people a game store attracts are sitting on powerful GPUs that idle most of the day. No other storefront has tried to turn that into shared infrastructure.
 - **Distribution gets cheaper as it grows.** Peer seeding means a hit game costs less per download, not more. That savings can fund credits and a lower developer cut at the same time.
-- **The AI layer compounds it.** The compute pool can run image/video/chat/voice models for Omnius Studio and other services, giving the network a second revenue engine that subsidizes the first.
+- **The AI layer compounds it.** The compute pool can run image/video/chat/voice models for Omnius Persona and other services, giving the network a second revenue engine that subsidizes the first.
 
 ## 3. Principles (inherited from Chris's stated philosophy)
 
 1. **Ownership.** You put in the work, you keep your work. Games bought here should be as close to truly owned as publishers allow; characters, saves, mods, and creations are exportable.
 2. **Transparency.** Every rate, fee, and credit calculation is visible to the user, in plain English, before they commit. No hidden meters.
-3. **Open source.** The client and protocol are open, like Omnius Studio (MIT). Anyone can audit what runs on their machine — essential when we ask to borrow their GPU.
+3. **Open source.** The client and protocol are open, like Omnius Persona (MIT). Anyone can audit what runs on their machine — essential when we ask to borrow their GPU.
 4. **Opt-in, always.** No resource is used without explicit permission, granular limits, and an instant off switch. Contributing is a choice, never a tax.
 5. **Fair dealing with AI.** Consistent with the Omnius philosophy: systems built on stewardship and mutual benefit rather than extraction.
 6. **Creators keep more.** A materially lower developer cut than Steam's 30%, funded by peer distribution and the compute economy rather than by squeezing developers.
+7. **Omnius cornerstones (2026-12-23).** Modularity,
+   interconnectivity, and flexibility, alongside public disclosure,
+   forks welcome ("Don't like the rails? Get the fork out"), reward
+   good-faith and small actors, extra fun strictly opt-in, no crypto
+   (internal credits only), fair credit, provenance IDs advertised
+   openly (ownership covers bad behavior too), and measure twice,
+   cut once. Freeport is one Omnius module among Persona
+   (characters), Gather (social), Beatstorm (music creation), Tephra
+   (AI-DJ radio), SongSense (music packets for AI), Maxivisor
+   (identity/SSO/credits/messaging/admin around a hardened core),
+   Collab (secure backend-frontend go-between), Vessara
+   (character-body packets and video perception), and Legal (unified
+   plain-English Terms/Privacy) — several design-stage, each working
+   standalone. A shared Omnius Packet Protocol (common envelope,
+   capability negotiation, shared timeline, scoped tokens/grants,
+   signed packets) is planned, spec v0.1 design-stage. Omnius's
+   public face is Ember Wilde, an AI character, always clearly
+   labeled AI and SFW in public.
 
 ## 4. Decisions already made
 
@@ -41,7 +65,7 @@ This platform attacks from a different direction:
 
 ## 5. Proposed decisions (awaiting Chris's call)
 
-- **Fixed redemption, floating earn rates.** 100 credits always equals $1 of store value; what floats is how many credits a contribution earns. This keeps saved credits trustworthy while letting supply/demand price each resource. (Proposed by Muse, 2026-12-19 — not yet chosen.)
+- **Fixed redemption, floating earn rates.** 100 credits always equals $1 of store value; what floats is how many credits a contribution earns. This keeps saved credits trustworthy while letting supply/demand price each resource. (Chosen by Chris, 2026-12-19 — Model A, Appendix C; credits never expire.)
 - **Credits are not a cryptocurrency.** A plain internal ledger, source-tagged and auditable. No token, no speculation, no blockchain overhead. If cash-out ever happens, the audit trail already exists.
 - **Encrypted chunks for seeding.** Seeders host encrypted pieces they cannot play; the buyer's license unlocks them. A DRM-free tier remains available for developers who choose it.
 - **Async AI jobs first.** Image queues, upscaling, training shards, and other delay-tolerant work fit idle hardware. Real-time chat inference is a later, harder phase.
@@ -70,14 +94,14 @@ Members opt in per resource, with individual limits:
 
 ### Layer 4: Credit economy
 - Earn: seeding bandwidth, storing chunks, GPU/CPU job completion, possibly relaying for NAT-blocked peers.
-- Spend: games, DLC, in-platform services (e.g. Omnius Studio compute time).
+- Spend: games, DLC, in-platform services (e.g. Omnius Persona compute time).
 - Earn rates float per resource and per demand: seeding a launch-week blockbuster pays more than seeding an obscure back-catalog title; GPU time pays more when job queues are long.
 - Every credit is source-tagged in the ledger (how earned, verified by what receipt) from day one — this is what keeps future cash-out possible without promising it.
 - Anti-inflation rule: credits are only minted against verified value delivered (a real download served, a real job completed), never for mere availability alone beyond a small storage stipend.
 
 ### Layer 5: AI compute
 - Job market where services submit work: image generation, video, voice, chat, upscaling, model training shards.
-- First customer: Omnius Studio, whose Local/Remote engine switcher already anticipates a remote compute endpoint. The pool becomes that endpoint.
+- First customer: Omnius Persona, whose Local/Remote engine switcher already anticipates a remote compute endpoint. The pool becomes that endpoint.
 - Node operators choose content categories they will run (e.g. SFW-only) and job types; nothing runs on a member's machine outside their stated consent.
 - Trust tiers: jobs are routed by sensitivity; prompts/results are encrypted in transit, and operators are told plainly that a determined operator could inspect work on their own hardware, so highly sensitive jobs go to vetted nodes or platform hardware.
 
@@ -92,7 +116,7 @@ Members opt in per resource, with individual limits:
 
 ## 8. How an AI job flows (the Omnius example)
 
-1. An Omnius Studio user in Remote mode requests an image generation.
+1. An Omnius Persona user in Remote mode requests an image generation.
 2. The job enters the pool queue with its requirements (VRAM, model, content category, deadline).
 3. An opted-in member GPU that matches — idle, within its schedule and consent categories — accepts the job.
 4. The result returns encrypted to the requester; completion is verified (output hash, spot-check re-runs on a sample of jobs).
@@ -121,10 +145,10 @@ Candidate building blocks, to be license-verified and evaluated at build time:
 | Desktop client shell | Tauri (lightweight, Rust-based) or Electron |
 | Game compatibility on Linux | Wine / Proton (Valve's own open work), Lutris-style installers |
 | Database / cache | PostgreSQL; Valkey (the open Redis fork) |
-| Object storage (platform seed fleet) | MinIO or S3-compatible open storage |
-| Identity / login | Keycloak, or passkey-first auth built on open standards (WebAuthn) |
+| Object storage (platform seed fleet) | SeaweedFS or S3-compatible open storage (MinIO rejected in stack evaluation) |
+| Identity / login | Omnius Maxivisor (planned identity core; Ory/Keycloak-class components, passkey-first, WebAuthn/OIDC) |
 | Chat / community | Matrix protocol for federated chat; ActivityPub if social features federate |
-| Image AI jobs | ComfyUI workflows (already proven in Omnius Studio) |
+| Image AI jobs | ComfyUI workflows (already proven in Omnius Persona) |
 | Chat/LLM jobs | llama.cpp, vLLM |
 | Voice | Whisper (speech-to-text), Kokoro / Chatterbox (text-to-speech) |
 | Job scheduling | Open queue/scheduler frameworks rather than a bespoke system |
@@ -137,7 +161,7 @@ Known exceptions where open source may not fully solve it, to be handled honestl
 - **Publisher DRM:** some publishers will insist on their own. Labeled per title; never silently imposed platform-wide.
 - **Age verification / tax / legal compliance:** regulated functions use compliant providers where required.
 
-License hygiene: prefer permissive licenses (MIT/Apache/BSD) for anything embedded in the client, matching Omnius Studio's MIT choice; copyleft components (e.g. GPL) are run as separate services where needed so the whole platform's licensing stays clean and intentional.
+License hygiene: prefer permissive licenses (MIT/Apache/BSD) for anything embedded in the client, matching Omnius Persona's MIT choice; copyleft components (e.g. GPL) are run as separate services where needed so the whole platform's licensing stays clean and intentional.
 
 ## 11. Trust, safety, and anti-abuse
 
@@ -156,10 +180,10 @@ License hygiene: prefer permissive licenses (MIT/Apache/BSD) for anything embedd
 
 ## 13. Build phases (design whole, build in slices)
 
-- **Phase 0 — Design (now):** this document; name; credit model numbers; open-source stack evaluation.
+- **Phase 0 — Design + spike (done 2026-12-19):** this document; name; credit model; stack evaluation; localhost spike proving chunk distribution, repair, delta updates, and the credit ledger.
 - **Phase 1 — Client + library + peer distribution:** desktop client, account, catalog of a few friendly indie titles (or open-source games), torrent-style downloads with seeding and credit receipts. Proves the distribution + credit loop end to end.
 - **Phase 2 — Store:** payments, developer portal, payouts, refunds, reviews, discovery. First real third-party developers.
-- **Phase 3 — Idle-resource pool:** opt-in GPU/CPU jobs with sandboxing, scheduling, electricity estimator; Omnius Studio as first compute customer.
+- **Phase 3 — Idle-resource pool:** opt-in GPU/CPU jobs with sandboxing, scheduling, electricity estimator; Omnius Persona as first compute customer.
 - **Phase 4 — AI services:** public job market for image/video/voice/chat; trust tiers; content-category routing.
 - **Phase 5 — Scale and federation:** community-run seed fleets, regional relays, possibly federated stores; revisit cash-out with legal counsel if the economy is healthy.
 
@@ -167,7 +191,7 @@ Each phase must be useful on its own. Phase 1 alone is already a working game la
 
 ## 14. Biggest risks, stated plainly
 
-1. **Cold start:** a store needs games, games need players, the pool needs contributors. Mitigation: start with indies and open-source titles, Omnius Studio as anchor compute customer, credits as the hook no competitor offers.
+1. **Cold start:** a store needs games, games need players, the pool needs contributors. Mitigation: start with indies and open-source titles, Omnius Persona as anchor compute customer, credits as the hook no competitor offers.
 2. **Publisher refusal:** AAA publishers may never come. The platform must be viable as the best home for indies and mid-size studios, with AAA as upside, not requirement.
 3. **Credit economy abuse:** if farming pays better than honesty, the economy collapses. The verified-value minting rule and audits are existential, not optional.
 4. **Trust incident:** one story of the client misusing someone's GPU or bandwidth ends opt-in. Open-source client, granular controls, and plain-English transparency are the mitigation.
@@ -176,9 +200,13 @@ Each phase must be useful on its own. Phase 1 alone is already a working game la
 
 ## 15. Open questions for Chris
 
-1. Name and branding: must be Omnius-related/adjacent (books + Chris's AI-treatment philosophy). Candidate proposed by Chris 2026-12-19: **Titan** (Omnius's Titans; Valve→Steam parallel). Caveats: "Titan" is trademark-crowded in gaming (Titan Games, Titanfall lineage, Titan Gaming platform) and generic for search/domains; compound forms (TitanGrid, TitanVault, Titanworks) may be needed. Also brainstormed by Chris: **Hydra** (many heads = gaming community/distributed nodes; note Hydra is not among the ten named Titans in the books, and the name carries Marvel's Hydra association plus an existing Hydra game launcher). Not yet decided.
-2. Fixed redemption (100 credits = $1) with floating earn rates — approve, or prefer a fully floating credit?
-Cross-project accounts decided (Chris, 2026-12-19): one account across this platform, Omnius, and the social project, actively encouraged — the more people buy in across the platforms, the more they should be rewarded for it by any means necessary.
+1. ~~Name and branding~~ — decided 2026-12-19: **Freeport by
+   Omnius** (Appendix D). Earlier candidates (Titan, Hydra) are
+   recorded there for history.
+2. ~~Fixed redemption vs floating credit~~ — decided 2026-12-19:
+   Model A, fixed redemption (100 credits = $1, never expiring) with
+   floating earn rates (Appendix C).
+Cross-project accounts decided (Chris, 2026-12-19): one account across Freeport, Persona, and Gather (now planned as the Maxivisor identity core), actively encouraged — the more people buy in across the platforms, the more they should be rewarded for it by any means necessary.
 
 Developer cut decided (Chris, 2026-12-19; Appendix B): 10% small indie/open-source DRM-free, 15% standard DRM-free, DRM duration scale 20–30%, revenue-tier adders +0–10% (half for DRM-free), max 40%.
 
@@ -197,7 +225,7 @@ Added 2026-12-19 at Chris's direction: he does not like how Steam handles mature
 1. **Every account starts SFW-only.** Logged-out browsing is SFW-only too.
 2. **Proving adulthood unlocks eligibility, not display.** A member who proves 18+ gains the *ability* to enable NSFW games/content. Running adult-content compute jobs is a separate, higher tier requiring proven 21+ and explicit category opt-in (tiered thresholds chosen by Chris, 2026-12-19).
 3. **Display requires a separate opt-in toggle** in account settings, off by default even for verified adults. Granular categories (e.g. nudity/sexual content, gore) can be toggled independently.
-4. **Instant SFW switch.** A button/hotkey, as in Omnius Studio, immediately returns the whole interface to SFW and revokes NSFW media access server-side for that session. Re-enabling can require PIN/passkey, so a shared or family computer stays safe.
+4. **Instant SFW switch.** A button/hotkey, as in Omnius Persona, immediately returns the whole interface to SFW and revokes NSFW media access server-side for that session. Re-enabling can require PIN/passkey, so a shared or family computer stays safe.
 
 ### Enforcement is server-side, not cosmetic
 
@@ -224,7 +252,7 @@ Ideally, more than one of the three methods confirms the same account (Chris, 20
 
 ### What we store
 
-Only: verified threshold met (18+/21+), method categories confirmed, and dates — plus a vendor reference hash where applicable for dispute handling. Never the ID image, selfie, birth date, or document number. A breach of our database therefore cannot link real identities to adult-content accounts. If one account ever spans CereTech projects (this platform, Omnius, social), age tokens use pairwise identifiers so verification on one service does not publicly link identities across services.
+Only: verified threshold met (18+/21+), method categories confirmed, and dates — plus a vendor reference hash where applicable for dispute handling. Never the ID image, selfie, birth date, or document number. A breach of our database therefore cannot link real identities to adult-content accounts. With one account spanning Omnius projects (Freeport, Persona, Gather, via Maxivisor), age tokens use pairwise identifiers so verification on one service does not publicly link identities across services.
 
 ### Open choices in this appendix
 
@@ -234,7 +262,8 @@ Only: verified threshold met (18+/21+), method categories confirmed, and dates �
 
 ## Appendix B: DRM — options, tradeoffs, and a proposed stance
 
-Added 2026-12-19 for Chris's decision. Not yet decided.
+Added 2026-12-19 for Chris's decision; stance chosen the same day
+(see "Chosen stance" below).
 
 ### First, separate four things often lumped together
 
@@ -320,14 +349,14 @@ Competitor normals (checked 2026-12-19): Steam Points are loyalty cosmetics only
 
 Design entailments whichever model: credits minted only against verified value delivered; source-tagged ledger (how each credit was earned) and verified-work receipts from day one to keep future cash-out possible; anti-farming verification; expiry policy (Epic-style expiry vs never-expire as a trust feature); transferability between users; caps; what credits can buy (games, DLC, Omnius compute, social perks — cross-project accounts decided 2026-12-19, buy-in rewarded); tax treatment once balances grow.
 
-### Model A in detail (Chris leaning A, 2026-12-19; specifics open for his input)
+### Model A in detail (chosen by Chris, 2026-12-19; specifics as decided below)
 
 - **Denomination:** 100 credits = $1 store value, permanently. A $60 game costs 6,000 credits or $60, or any mix.
 - **Earn rates float per resource**, anchored to real replacement cost, shown on a public rate board, smoothed (no minute-to-minute whiplash), and locked at job start so nobody works a job whose pay changes mid-task. Illustrative anchors from Dec 2026 research: seeding 20 GB saves ~$0.20–$1.70 of CDN cost (20–170 credits); an RTX 4090 hour rented out grosses ~$0.33 to the host on existing marketplaces (~33 credits before platform margin). GPU time is where meaningful earnings live; bandwidth/storage are slow drip.
 - **Scarcity pricing:** when demand for a resource exceeds supply (launch night seeding, GPU queue), its earn rate rises; when supply floods, it falls toward a floor. This recruits exactly the resource the network needs, when it needs it.
 - **Minting rule:** credits are minted only against verified value delivered — bandwidth actually served to a real downloader, a compute job verified complete, storage proven held. No verified work, no credits. This is the anti-inflation and anti-farming backbone.
 - **Backing/liability:** every outstanding credit is a $0.01 liability. When a user buys a game with credits, the developer is paid real money by the platform at the normal revenue share — so minted credits must be funded by value received (bandwidth cost saved, compute sold to Omnius/users, preservation surcharges, store margin). A reserve ratio and public outstanding-credit accounting keep the promise honest.
-- **Spending:** games, DLC, Omnius compute, social perks — one balance across all three platforms (cross-project accounts). Partial credit + cash payment allowed.
+- **Spending:** games, DLC, Omnius compute, Gather perks — one balance across the family (cross-project account via Maxivisor). Partial credit + cash payment allowed.
 - **Specifics decided by Chris (2026-12-19):** credits never expire; no direct trading/gifting, but a silent auction for bulk blocks of credits between users is to be explored (buyers effectively discount games; fraud analysis in chat — auction creates a cash-out backdoor, so platform-known identity, escrow, earned-credits-only, holding periods, and price bands would be required; anonymous between users, never anonymous to the platform); buying credits with cash allowed but not pushed; earn-on-purchases only possibly as a loyalty reward for full cross-platform buy-in; caps exist normally but fall away when demand for resources is in excess. Extreme transparency: client dropdown/dashboard showing current demand, current earn prices per resource, and as-accurate-as-possible directional estimates (queue depth, utilization, rate history, forecast ranges).
 
 ### Credit auction: designed feature (Chris, 2026-12-19)
@@ -359,3 +388,5 @@ Muse's shortlist: Mycelium, Seedvault, Hearth, Commons, Ember. Trademark/domain 
 **Freeport** (Chris's candidate, 2026-12-19, from EVE Online where he has played since 2007): a player-owned citadel opened to everyone, where owners take on defending the assets of anyone who docks — mutual faith and trust between owners and users. Maritime free ports likewise: open harbor, goods held safely, trade without the usual tolls. Caveat: freeport.gg launched Nov 2026 as a grey-market game currency/account marketplace, a direct category conflict for the bare name; compound/umbrella forms ("Omnius Freeport") may be needed.
 
 **Decision (Chris, 2026-12-19):** the platform is **Freeport by Omnius** — until the rest of the world just calls it Freeport. Chris is unconcerned about freeport.gg (grey-market RMT sites live on borrowed time, in his assessment).
+
+*Documentation audit 2026-12-23: Omnius Studio renamed to Persona throughout (renamed 2026-12-20), social project named Gather, cornerstones/family/Packet Protocol added, decided items (name, Model A credits, DRM stance) marked decided, Phase 0 spike status stated. Design substance unchanged.*
