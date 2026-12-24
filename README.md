@@ -28,8 +28,11 @@ platform.
 - **SFW by default, tiered by age** — the general store is for any
   age (accounts have a 13+ floor); non-generated adult material is
   18+ only, behind strong age proof and an explicit opt-in toggle,
-  off by default even for verified adults; generation/compute is
-  21+ (Chris, 2026-12-23).
+  off by default even for verified adults; adult generation/compute
+  is 21+ (Chris, 2026-12-23). Verified SFW generated content may be
+  any age; publicly displayed generated content reported as not
+  actually SFW is always removed from public display pending review,
+  reinstated only if verified SFW.
 - **Open source wherever possible** — see `docs/stack-evaluation.md`.
 
 ## Part of Omnius
